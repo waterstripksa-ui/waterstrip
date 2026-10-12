@@ -12,6 +12,10 @@
 // body font are copied in too. If HubSpot renames its classes the form falls
 // back to HubSpot's own look and English text.
 //
+// Both sites share these HubSpot forms (SAFTA embeds them too); the hidden
+// Alliance Category field, preset to "SAFTA" in HubSpot, is set to ALLIANCE
+// before HubSpot reads it, so leads land under the right alliance.
+//
 // If the script is blocked (ad blockers, offline) the fallback line points
 // people at `email` instead.
 import { hubspotFormCopy } from '../lib/i18n/hubspot.ts';
@@ -31,6 +35,7 @@ const t = ui(locale);
 const copy = hubspotFormCopy(locale);
 
 const hubspot = { portalId: '46313188', formId, region: 'na1' };
+const ALLIANCE = 'Water Strip';
 const targetId = `hs-${formId}`;
 const fallbackId = `${targetId}-fallback`;
 
@@ -74,7 +79,7 @@ const css = `
 </div>
 
 <script is:inline charset="utf-8" src="https://js.hsforms.net/forms/embed/v2.js"></script>
-<script is:inline define:vars={{ hubspot, targetId, fallbackId, css, copy, inlineMessage: successMessage }}>
+<script is:inline define:vars={{ hubspot, targetId, fallbackId, css, copy, alliance: ALLIANCE, inlineMessage: successMessage }}>
   // The page's @font-face rules with their URLs made absolute, so the iframe
   // can load the same fonts.
   function fontFaces() {
@@ -109,6 +114,16 @@ const css = `
     }
   }
 
+  // Through the native setter plus an event, so HubSpot's own state sees it.
+  function setHidden(form, name, value) {
+    const input = form.querySelector(`input[type="hidden"][name="${name}"]`);
+    if (!input || input.value === value) return;
+    const win = form.ownerDocument.defaultView;
+    Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, 'value').set.call(input, value);
+    input.dispatchEvent(new win.Event('input', { bubbles: true }));
+    input.dispatchEvent(new win.Event('change', { bubbles: true }));
+  }
+
   if (window.hbspt) {
     window.hbspt.forms.create({
       ...hubspot,
@@ -122,12 +137,17 @@ const css = `
         const style = doc.createElement('style');
         style.textContent = `${fontFaces()}\n${css}\nbody { font-family: ${getComputedStyle(document.body).fontFamily}; }`;
         doc.head.append(style);
-        if (!copy) return;
-        doc.documentElement.dir = 'rtl';
-        doc.documentElement.lang = 'ar';
+        if (copy) {
+          doc.documentElement.dir = 'rtl';
+          doc.documentElement.lang = 'ar';
+        }
         // HubSpot keeps rendering fields after onFormReady, so watch the
         // iframe's body, with the iframe's own MutationObserver.
-        const run = () => doc.querySelectorAll('form').forEach(translate);
+        const run = () =>
+          doc.querySelectorAll('form').forEach((f) => {
+            setHidden(f, 'alliance_category', alliance);
+            if (copy) translate(f);
+          });
         run();
         new doc.defaultView.MutationObserver(run).observe(doc.body, { childList: true, subtree: true, characterData: true });
       },
