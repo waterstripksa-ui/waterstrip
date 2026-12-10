@@ -14,6 +14,8 @@ import { BilingualTextField, BilingualTextAreaField } from '../fields/BilingualF
 import { TextField } from '../fields/TextField.tsx';
 import { HrefField } from '../fields/HrefField.tsx';
 import { CheckboxField } from '../fields/CheckboxField.tsx';
+import { DateFillField } from '../fields/DateFillField.tsx';
+import { eventDate } from '../../../lib/content/autofill.ts';
 import type { Event } from '../../../lib/content/cache.ts';
 
 interface EventRow {
@@ -145,6 +147,13 @@ export default function EventsEditor({ initial }: { initial: Event[] }) {
                   error={errors[`${i}.slug`]}
                   hint="حروف لاتينية صغيرة وأرقام وشرطات فقط، مثل ev-kaust."
                   ltr
+                />
+                <DateFillField
+                  onPick={(iso) => {
+                    const date = eventDate(iso);
+                    if (date) patch(date);
+                  }}
+                  hint="اختر التاريخ فيُكتب اليوم والشهر أدناه بالعربية والإنجليزية. يمكنك تعديلهما بعد ذلك، مثلًا لكتابة فترة مثل يونيو – يوليو."
                 />
                 <TextField
                   label="اليوم"

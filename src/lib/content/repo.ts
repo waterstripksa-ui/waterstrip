@@ -20,6 +20,7 @@ import {
 } from './schemas/index.ts';
 import type { MediaRef } from './schemas/fields.ts';
 import { arText, collectMediaIds, enText, mediaId, siteHref } from './schemas/fields.ts';
+import { readTime } from './autofill.ts';
 import {
   invalidateArticles,
   invalidateEvents,
@@ -289,8 +290,6 @@ export const articleInput = z.object({
   kindEn: enText(40).default(''),
   dateAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(40, 'الحد الأقصى 40 حرفًا.'),
   dateEn: enText(40).default(''),
-  readAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(40, 'الحد الأقصى 40 حرفًا.'),
-  readEn: enText(40).default(''),
   imageId: mediaId.nullable().default(null),
   titleAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
   titleEn: enText(200).default(''),
@@ -309,7 +308,19 @@ export const articleInput = z.object({
     .default([]),
   order: z.number().int().min(0).max(9999).default(0),
   published: z.boolean().default(true),
-});
+})
+  /**
+   * The read time is not entered: it is computed from the lede and the blocks on
+   * every save, so it cannot go stale when the text is edited. Any `readAr`/
+   * `readEn` an import carries is dropped by the object parse and recomputed.
+   */
+  .transform((a) => ({
+    ...a,
+    ...readTime(
+      [a.ledeAr, ...a.blocks.flatMap((b) => [b.headingAr, b.bodyAr])],
+      [a.ledeEn, ...a.blocks.flatMap((b) => [b.headingEn, b.bodyEn])],
+    ),
+  }));
 
 export type ArticleInput = z.input<typeof articleInput>;
 

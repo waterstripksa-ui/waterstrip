@@ -18,6 +18,8 @@ import { BilingualTextField, BilingualTextAreaField } from '../fields/BilingualF
 import { TextField } from '../fields/TextField.tsx';
 import { CheckboxField } from '../fields/CheckboxField.tsx';
 import { ImageField } from '../fields/ImageField.tsx';
+import { DateFillField } from '../fields/DateFillField.tsx';
+import { articleDate, parseArticleDate } from '../../../lib/content/autofill.ts';
 import type { Article } from '../../../lib/content/cache.ts';
 import type { MediaView } from '../../../lib/content/cache.ts';
 
@@ -42,8 +44,6 @@ interface ArticleRow {
   kindEn: string;
   dateAr: string;
   dateEn: string;
-  readAr: string;
-  readEn: string;
   imageId: string | null;
   titleAr: string;
   titleEn: string;
@@ -67,8 +67,6 @@ function fromRow(row: Article, i: number): ArticleRow {
     kindEn: row.kindEn,
     dateAr: row.dateAr,
     dateEn: row.dateEn,
-    readAr: row.readAr,
-    readEn: row.readEn,
     imageId: row.imageId,
     titleAr: row.titleAr,
     titleEn: row.titleEn,
@@ -148,7 +146,8 @@ export default function ArticlesEditor({ initial, media }: Props) {
       <div className="panel__body" hidden={!open}>
         <p className="form__hint">
           كل خبر يظهر كبطاقة في تبويب "الأخبار" بصفحة الأخبار والفعاليات، وصفحة تفصيلية بمساره
-          الخاص. المعرّف (slug) يحدّد رابط الصفحة التفصيلية، ويجب أن يبقى فريدًا.
+          الخاص. المعرّف (slug) يحدّد رابط الصفحة التفصيلية، ويجب أن يبقى فريدًا. مدة القراءة
+          تُحسب تلقائيًا من نص الخبر عند الحفظ.
         </p>
 
         {message && (
@@ -174,11 +173,9 @@ export default function ArticlesEditor({ initial, media }: Props) {
               id,
               slug: id,
               kindAr: 'أخبار',
-              kindEn: '',
+              kindEn: 'News',
               dateAr: '',
               dateEn: '',
-              readAr: '',
-              readEn: '',
               imageId: null,
               titleAr: 'خبر جديد',
               titleEn: '',
@@ -221,6 +218,14 @@ export default function ArticlesEditor({ initial, media }: Props) {
                   onChangeEn={(v) => patch({ kindEn: v })}
                   errorEn={errors[`${i}.kindEn`]}
                 />
+                <DateFillField
+                  initial={parseArticleDate(item.dateAr, item.dateEn)}
+                  onPick={(iso) => {
+                    const date = articleDate(iso);
+                    if (date) patch(date);
+                  }}
+                  hint="اختر التاريخ فيُكتب في حقلي التاريخ أدناه بالعربية والإنجليزية. يمكنك تعديلهما بعد ذلك، مثلًا لكتابة السنة فقط."
+                />
                 <BilingualTextField
                   label="التاريخ"
                   value={item.dateAr}
@@ -231,17 +236,6 @@ export default function ArticlesEditor({ initial, media }: Props) {
                   valueEn={item.dateEn}
                   onChangeEn={(v) => patch({ dateEn: v })}
                   errorEn={errors[`${i}.dateEn`]}
-                />
-                <BilingualTextField
-                  label="مدة القراءة"
-                  value={item.readAr}
-                  onChange={(v) => patch({ readAr: v })}
-                  name={`${i}.readAr`}
-                  error={errors[`${i}.readAr`]}
-                  hint="مثل قراءة دقيقتان."
-                  valueEn={item.readEn}
-                  onChangeEn={(v) => patch({ readEn: v })}
-                  errorEn={errors[`${i}.readEn`]}
                 />
 
                 <ImageField
