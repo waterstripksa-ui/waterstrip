@@ -37,15 +37,6 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return json({ ok: false, message: 'صيغة البيانات غير صحيحة.' }, 400);
   }
 
-  const slugs = new Set<string>();
-  for (const row of body) {
-    const slug = (row as { slug?: unknown })?.slug;
-    if (typeof slug === 'string' && slugs.has(slug)) {
-      return json({ ok: false, message: `المعرّف "${slug}" مكرّر.` }, 422);
-    }
-    if (typeof slug === 'string') slugs.add(slug);
-  }
-
   try {
     // The list arrives in display order. Stamping `order` from position is what
     // makes moving a row up or down in the dashboard stick: the editors never

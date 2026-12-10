@@ -86,12 +86,28 @@ function parse<T>(schema: z.ZodType<T>, value: unknown, what: string): T {
  * Validates a whole list for a `replace*` call. Every row is checked, not just up
  * to the first bad one, and each issue's path starts with the row's index
  * (`[2, 'nameAr']`), which is the key the dashboard's collection editors look an
- * error up by (useCollectionEditor.ts) to mark the field that failed.
+ * error up by (useCollectionEditor.ts) to mark the field that failed. Slugs must
+ * be unique: a repeat is marked on the later row's slug field.
  */
 function parseRows<T>(schema: z.ZodType<T>, inputs: unknown[], what: string): T[] {
   const rows: T[] = [];
   const issues: z.core.$ZodIssue[] = [];
+  const seen = new Set<string>();
   inputs.forEach((input, i) => {
+    // Checked on the raw value, so a duplicate is reported alongside the row's
+    // other errors rather than only once they are fixed.
+    const raw = (input as { slug?: unknown } | null)?.slug;
+    const slug = typeof raw === 'string' ? raw.trim() : '';
+    if (slug && seen.has(slug)) {
+      issues.push({
+        code: 'custom',
+        path: [i, 'slug'],
+        message: 'هذا المعرّف مستخدم في سجل آخر.',
+        input: slug,
+      } as z.core.$ZodIssue);
+    }
+    if (slug) seen.add(slug);
+
     const result = schema.safeParse(input);
     if (result.success) rows.push(result.data);
     else issues.push(...result.error.issues.map((issue) => ({ ...issue, path: [i, ...issue.path] })));
