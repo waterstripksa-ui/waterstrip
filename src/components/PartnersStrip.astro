@@ -24,6 +24,6 @@ const partners = getSingleton('home_partners');
         ))}
       </div>
     </div>
-    <p class="partners__note" {...L.attrs(partners, 'note')}>{L.text(partners, 'note')}</p>
+    {L.text(partners, 'note') && <p class="partners__note" {...L.attrs(partners, 'note')}>{L.text(partners, 'note')}</p>}
   </div>
 </section>

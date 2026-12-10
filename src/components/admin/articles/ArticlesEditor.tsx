@@ -212,6 +212,7 @@ export default function ArticlesEditor({ initial, media }: Props) {
                   value={item.kindAr}
                   onChange={(v) => patch({ kindAr: v })}
                   name={`${i}.kindAr`}
+                  optional
                   error={errors[`${i}.kindAr`]}
                   hint="مثل أخبار."
                   valueEn={item.kindEn}
@@ -231,6 +232,7 @@ export default function ArticlesEditor({ initial, media }: Props) {
                   value={item.dateAr}
                   onChange={(v) => patch({ dateAr: v })}
                   name={`${i}.dateAr`}
+                  optional
                   error={errors[`${i}.dateAr`]}
                   hint="مثل 8 ديسمبر 2025، أو 2026."
                   valueEn={item.dateEn}
@@ -287,6 +289,7 @@ export default function ArticlesEditor({ initial, media }: Props) {
                         value={block.headingAr}
                         onChange={(v) => patchBlock({ headingAr: v })}
                         name={`${i}.blocks.${j}.headingAr`}
+                        optional
                         error={errors[`${i}.blocks.${j}.headingAr`]}
                         valueEn={block.headingEn}
                         onChangeEn={(v) => patchBlock({ headingEn: v })}
@@ -308,10 +311,11 @@ export default function ArticlesEditor({ initial, media }: Props) {
                 </ItemList>
 
                 <BilingualTextAreaField
-                  label="اقتباس (اختياري)"
+                  label="اقتباس"
                   value={item.quoteAr}
                   onChange={(v) => patch({ quoteAr: v })}
                   name={`${i}.quoteAr`}
+                  optional
                   error={errors[`${i}.quoteAr`]}
                   rows={2}
                   valueEn={item.quoteEn}
@@ -319,10 +323,11 @@ export default function ArticlesEditor({ initial, media }: Props) {
                   errorEn={errors[`${i}.quoteEn`]}
                 />
                 <BilingualTextField
-                  label="قائل الاقتباس (اختياري)"
+                  label="قائل الاقتباس"
                   value={item.quoteByAr}
                   onChange={(v) => patch({ quoteByAr: v })}
                   name={`${i}.quoteByAr`}
+                  optional
                   error={errors[`${i}.quoteByAr`]}
                   valueEn={item.quoteByEn}
                   onChangeEn={(v) => patch({ quoteByEn: v })}

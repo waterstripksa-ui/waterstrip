@@ -96,3 +96,16 @@
 .docs + .docs {
   margin-top: 24px;
 }
+
+/* An event's day and month are optional. With neither set the date badge
+   renders empty: it keeps its column on desktop so the event titles stay
+   aligned, minus the divider line, and stacked on mobile it takes no space. */
+.event__date:empty {
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .event__date:empty {
+    display: none;
+  }
+}

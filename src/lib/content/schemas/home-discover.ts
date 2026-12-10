@@ -5,7 +5,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, itemId, mediaId, siteHref } from './fields.ts';
+import { arText, enText, itemId, mediaId, optionalArText, siteHref } from './fields.ts';
 
 const tile = z.object({
   id: itemId,
@@ -42,7 +42,7 @@ const v4 = v2.extend({
 });
 
 const v5 = z.object({
-  eyebrowAr: arText(1, 40),
+  eyebrowAr: optionalArText(40),
   eyebrowEn: enText(40),
   headingAr: arText(1, 400),
   headingEn: enText(400),

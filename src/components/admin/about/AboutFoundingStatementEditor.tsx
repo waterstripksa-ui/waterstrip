@@ -35,6 +35,7 @@ export default function AboutFoundingStatementEditor({
         value={draft.eyebrowAr}
         onChange={(v) => update({ ...draft, eyebrowAr: v })}
         name="eyebrowAr"
+        optional
         error={errors.eyebrowAr}
         valueEn={draft.eyebrowEn}
         onChangeEn={(v) => update({ ...draft, eyebrowEn: v })}
@@ -56,6 +57,7 @@ export default function AboutFoundingStatementEditor({
         value={draft.attributionAr}
         onChange={(v) => update({ ...draft, attributionAr: v })}
         name="attributionAr"
+        optional
         error={errors.attributionAr}
         valueEn={draft.attributionEn}
         onChangeEn={(v) => update({ ...draft, attributionEn: v })}

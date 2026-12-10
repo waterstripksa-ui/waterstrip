@@ -46,19 +46,23 @@ const isExternal = (u: string) => /^https?:\/\//i.test(u);
         <button aria-selected="false" class="mtab" data-mtab="events" role="tab" type="button">{t.media.events}</button>
       </div>
       <div class="mtab-panel is-active" id="news" role="tabpanel">
-        <div class="card-row bleed reveal">{articles.map((a) => (
+        <div class="card-row bleed reveal">{articles.map((a) => {
+          // Kind and date are both optional; the meta line joins whichever are set.
+          const meta = [L.text(a, 'kind'), L.text(a, 'date')].filter(Boolean).join(' · ');
+          return (
           <a class="news-card" href={L.href(`/article/${a.slug}`)}>
             <div class="news-card__media"><img alt={L.text(a, 'title')} {...resolveImage(a.imageId, imageFor(articleImages, a.slug))} /></div>
-            <div class="news-card__body"><p class="news-card__meta" {...(isFallback(locale, a.kindEn) && isFallback(locale, a.dateEn) ? L.attrs(a, 'kind') : {})}>{L.text(a, 'kind')} · {L.text(a, 'date')}</p><h3 {...L.attrs(a, 'title')}>{L.text(a, 'title')}</h3></div>
+            <div class="news-card__body">{meta && <p class="news-card__meta" {...(isFallback(locale, a.kindEn) && isFallback(locale, a.dateEn) ? L.attrs(a, 'kind') : {})}>{meta}</p>}<h3 {...L.attrs(a, 'title')}>{L.text(a, 'title')}</h3></div>
             <div class="news-card__foot"><span class="circ-sm"><svg fill="none" height="13" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="13" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></div>
           </a>
-        ))}</div>
+          );
+        })}</div>
       </div>
       <div class="mtab-panel" hidden id="events" role="tabpanel">
         <div class="reveal" id="eventsList">{events.map((e) => {
           const href = safeHref(e.href);
           return (
-            <div class="event"><div class="event__date"><b>{e.day}</b><span {...L.attrs(e, 'month')}>{L.text(e, 'month')}</span></div><div><h3 {...L.attrs(e, 'title')}>{L.text(e, 'title')}</h3><p {...L.attrs(e, 'desc')}>{L.text(e, 'desc')}</p></div>{isExternal(href)
+            <div class="event"><div class="event__date">{e.day && <b>{e.day}</b>}{L.text(e, 'month') && <span {...L.attrs(e, 'month')}>{L.text(e, 'month')}</span>}</div><div><h3 {...L.attrs(e, 'title')}>{L.text(e, 'title')}</h3><p {...L.attrs(e, 'desc')}>{L.text(e, 'desc')}</p></div>{isExternal(href)
               ? <a class="cta-circle" href={href} target="_blank" rel="noopener"><span>{t.media.details}</span><span class="circ"><svg fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" width="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></a>
               : <a class="cta-circle" href={href}><span>{t.media.details}</span><span class="circ"><svg fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" width="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></a>}</div>
           );

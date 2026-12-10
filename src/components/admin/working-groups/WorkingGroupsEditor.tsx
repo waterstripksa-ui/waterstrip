@@ -213,6 +213,7 @@ export default function WorkingGroupsEditor({ initial }: { initial: WorkingGroup
                   value={item.no}
                   onChange={(v) => patch({ no: v })}
                   name={`${i}.no`}
+                  optional
                   error={errors[`${i}.no`]}
                   ltr
                 />
@@ -248,10 +249,11 @@ export default function WorkingGroupsEditor({ initial }: { initial: WorkingGroup
                   errorEn={errors[`${i}.nameEn`]}
                 />
                 <BilingualTextField
-                  label="الحالة (اختياري)"
+                  label="الحالة"
                   value={item.statusAr}
                   onChange={(v) => patch({ statusAr: v })}
                   name={`${i}.statusAr`}
+                  optional
                   error={errors[`${i}.statusAr`]}
                   valueEn={item.statusEn}
                   onChangeEn={(v) => patch({ statusEn: v })}
@@ -299,10 +301,11 @@ export default function WorkingGroupsEditor({ initial }: { initial: WorkingGroup
                   errorEn={errors[`${i}.orgsEn`]}
                 />
                 <BilingualTextAreaField
-                  label="ملاحظة (اختياري)"
+                  label="ملاحظة"
                   value={item.noteAr}
                   onChange={(v) => patch({ noteAr: v })}
                   name={`${i}.noteAr`}
+                  optional
                   error={errors[`${i}.noteAr`]}
                   rows={2}
                   valueEn={item.noteEn}
@@ -314,6 +317,7 @@ export default function WorkingGroupsEditor({ initial }: { initial: WorkingGroup
                   value={item.src}
                   onChange={(v) => patch({ src: v })}
                   name={`${i}.src`}
+                  optional
                   error={errors[`${i}.src`]}
                 />
                 <CheckboxField

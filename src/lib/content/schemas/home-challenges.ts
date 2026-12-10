@@ -13,7 +13,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, itemId, mediaId, siteHref } from './fields.ts';
+import { arText, enText, itemId, mediaId, optionalArText, siteHref } from './fields.ts';
 
 const challenge = z.object({
   id: itemId,
@@ -71,7 +71,7 @@ const v4 = z.object({
   chain: z.object({
     bandAr: arText(1, 120),
     bandEn: enText(120),
-    sourceAr: arText(1, 240),
+    sourceAr: optionalArText(240),
     sourceEn: enText(240),
     stages: z.object({
       supply: stage,

@@ -34,15 +34,15 @@ const banner = getSingleton('media_banner');
       <img alt="" id="aImg" {...resolveImage(article.imageId, imageFor(articleImages, article.slug))} />
       <div class="art__scrim"></div>
       <div class="wrap">
-        <p class="crumbs"><a href={L.href('/')}>{t.nav.home}</a><span>/</span><a href={L.href('/media')}>{t.article.mediaCenter}</a><span>/</span><span id="aKind" {...L.attrs(article, 'kind')}>{L.text(article, 'kind') || '—'}</span></p>
+        <p class="crumbs"><a href={L.href('/')}>{t.nav.home}</a><span>/</span><a href={L.href('/media')}>{t.article.mediaCenter}</a>{L.text(article, 'kind') && <><span>/</span><span id="aKind" {...L.attrs(article, 'kind')}>{L.text(article, 'kind')}</span></>}</p>
         <h1 id="aTitle" {...L.attrs(article, 'title')}>{L.text(article, 'title') || '—'}</h1>
-        <p class="art__meta"><span id="aDate" {...L.attrs(article, 'date')}>{L.text(article, 'date') || '—'}</span><i></i><span id="aRead" {...L.attrs(article, 'read')}>{L.text(article, 'read') || '—'}</span></p>
+        <p class="art__meta">{L.text(article, 'date') && <><span id="aDate" {...L.attrs(article, 'date')}>{L.text(article, 'date')}</span><i></i></>}<span id="aRead" {...L.attrs(article, 'read')}>{L.text(article, 'read') || '—'}</span></p>
       </div>
     </header>
     <div class="wrap">
       <div class="art__body reveal">
         <p class="art__lede" id="aLede" {...L.attrs(article, 'lede')}>{L.text(article, 'lede') || '—'}</p>
-        <div id="aSections">{article.blocks.map((b) => (<><h2 {...fallbackAttrs(locale, b.headingEn)}>{pick(locale, b.headingAr, b.headingEn)}</h2><p {...fallbackAttrs(locale, b.bodyEn)}>{pick(locale, b.bodyAr, b.bodyEn)}</p></>))}</div>
+        <div id="aSections">{article.blocks.map((b) => (<>{pick(locale, b.headingAr, b.headingEn) && <h2 {...fallbackAttrs(locale, b.headingEn)}>{pick(locale, b.headingAr, b.headingEn)}</h2>}<p {...fallbackAttrs(locale, b.bodyEn)}>{pick(locale, b.bodyAr, b.bodyEn)}</p></>))}</div>
         {article.quoteAr
           ? <figure class="art__quote" id="aQuote"><blockquote id="aQuoteTxt" {...L.attrs(article, 'quote')}>{L.text(article, 'quote')}</blockquote><figcaption id="aQuoteBy" {...L.attrs(article, 'quoteBy')}>{L.text(article, 'quoteBy') || '—'}</figcaption></figure>
           : <figure class="art__quote" hidden id="aQuote"><blockquote id="aQuoteTxt"></blockquote><figcaption id="aQuoteBy"></figcaption></figure>}

@@ -208,6 +208,7 @@ export default function MembersEditor({ initial, media }: Props) {
                   value={item.roleAr}
                   onChange={(v) => patch({ roleAr: v })}
                   name={`${i}.roleAr`}
+                  optional
                   error={errors[`${i}.roleAr`]}
                   valueEn={item.roleEn}
                   onChangeEn={(v) => patch({ roleEn: v })}
@@ -218,6 +219,7 @@ export default function MembersEditor({ initial, media }: Props) {
                   value={item.sectorAr}
                   onChange={(v) => patch({ sectorAr: v })}
                   name={`${i}.sectorAr`}
+                  optional
                   error={errors[`${i}.sectorAr`]}
                   valueEn={item.sectorEn}
                   onChangeEn={(v) => patch({ sectorEn: v })}
@@ -228,6 +230,7 @@ export default function MembersEditor({ initial, media }: Props) {
                   value={item.sinceAr}
                   onChange={(v) => patch({ sinceAr: v })}
                   name={`${i}.sinceAr`}
+                  optional
                   error={errors[`${i}.sinceAr`]}
                   valueEn={item.sinceEn}
                   onChangeEn={(v) => patch({ sinceEn: v })}

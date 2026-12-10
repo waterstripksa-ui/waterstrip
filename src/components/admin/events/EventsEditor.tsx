@@ -120,7 +120,7 @@ export default function EventsEditor({ initial }: { initial: Event[] }) {
             makeItem={(id) => ({
               id,
               slug: id,
-              day: '01',
+              day: '',
               monthAr: '',
               monthEn: '',
               titleAr: 'فعالية جديدة',
@@ -160,6 +160,7 @@ export default function EventsEditor({ initial }: { initial: Event[] }) {
                   value={item.day}
                   onChange={(v) => patch({ day: v })}
                   name={`${i}.day`}
+                  optional
                   error={errors[`${i}.day`]}
                   hint="مثل 27 أو 01."
                   ltr
@@ -169,6 +170,7 @@ export default function EventsEditor({ initial }: { initial: Event[] }) {
                   value={item.monthAr}
                   onChange={(v) => patch({ monthAr: v })}
                   name={`${i}.monthAr`}
+                  optional
                   error={errors[`${i}.monthAr`]}
                   hint="مثل يونيو – يوليو، أو نوفمبر 2026."
                   valueEn={item.monthEn}

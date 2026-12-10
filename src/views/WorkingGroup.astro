@@ -38,7 +38,7 @@ const banner = getSingleton('technologies_banner');
   <section class="ribbon">
     <div class="wrap">
       <div class="wgp__head reveal">
-        <span class="wgp__no" id="gNo">{group.no || '—'}</span>
+        {group.no && <span class="wgp__no" id="gNo">{group.no}</span>}
         <div class="wgp__ident">
           <p class="eyebrow">{t.group.eyebrow}</p>
           <h2 class="h-section" id="gName" style="margin-top:8px" {...L.attrs(group, 'name')}>{L.text(group, 'name') || '—'}</h2>

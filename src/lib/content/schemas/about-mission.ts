@@ -8,7 +8,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, mediaId } from './fields.ts';
+import { arText, enText, mediaId, optionalArText } from './fields.ts';
 
 const v1 = z.object({
   eyebrowAr: arText(1, 40),
@@ -20,6 +20,7 @@ const v1 = z.object({
 
 /** v2 added the English siblings of the copy fields. */
 const v2 = v1.extend({
+  eyebrowAr: optionalArText(40),
   eyebrowEn: enText(40),
   headingEn: enText(200),
   bodyEn1: enText(900),

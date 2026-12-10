@@ -38,7 +38,7 @@ const areas = CLUSTER_IDS.map((id) => ({
 <section class:list={['ribbon', 'corridor', variant === 'page' && 'corridor--page']} id="corridor">
   <div class="wrap">
     <div class="corridor__head reveal">
-      <p class="eyebrow" {...L.attrs(map, 'eyebrow')}>{L.text(map, 'eyebrow')}</p>
+      {L.text(map, 'eyebrow') && <p class="eyebrow" {...L.attrs(map, 'eyebrow')}>{L.text(map, 'eyebrow')}</p>}
       <h2 class="h-section" {...L.attrs(map, 'heading')}>{L.text(map, 'heading')}</h2>
       <p class="lede" {...L.attrs(map, 'lede')}>{L.text(map, 'lede')}{variant === 'page' && t.corridor.pageLedeSuffix}</p>
       {variant === 'home' && (

@@ -8,7 +8,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, itemId, mediaId, siteHref } from './fields.ts';
+import { arText, enText, itemId, mediaId, optionalArText, siteHref } from './fields.ts';
 
 const partner = z.object({
   id: itemId,
@@ -38,6 +38,7 @@ const partnerV4 = partnerV2.extend({
 });
 
 const v4 = v2.extend({
+  noteAr: optionalArText(200),
   labelEn: enText(60),
   noteEn: enText(200),
   items: z.array(partnerV4).min(1).max(20),

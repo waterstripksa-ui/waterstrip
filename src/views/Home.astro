@@ -74,7 +74,7 @@ const stages = STAGE_IDS.map((id) => ({ id, ...challenges.chain.stages[id] }));
   <section class="ribbon ribbon--grey discover">
     <div class="wrap">
       <div class="discover__intro reveal">
-        <p class="eyebrow" {...L.attrs(discover, 'eyebrow')}>{L.text(discover, 'eyebrow')}</p>
+        {L.text(discover, 'eyebrow') && <p class="eyebrow" {...L.attrs(discover, 'eyebrow')}>{L.text(discover, 'eyebrow')}</p>}
         <h2 class="h-intro" {...L.attrs(discover, 'heading')}>{L.text(discover, 'heading')}</h2>
       </div>
     </div>
@@ -137,7 +137,7 @@ const stages = STAGE_IDS.map((id) => ({ id, ...challenges.chain.stages[id] }));
               <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.4 15.4 20 20M10.5 7.8v5.4M7.8 10.5h5.4"></path></svg>
               <span>{t.chain.zoom}</span>
             </button>
-            <p class="vchain__src" {...L.attrs(challenges.chain, 'source')}>{L.text(challenges.chain, 'source')}</p>
+            {L.text(challenges.chain, 'source') && <p class="vchain__src" {...L.attrs(challenges.chain, 'source')}>{L.text(challenges.chain, 'source')}</p>}
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@ const stages = STAGE_IDS.map((id) => ({ id, ...challenges.chain.stages[id] }));
       <div class="wrap">
         <div class="awards__panel reveal">
           <div class="awards__head">
-            <p class="eyebrow eyebrow--light" {...L.attrs(awards, 'eyebrow')}>{L.text(awards, 'eyebrow')}</p>
+            {L.text(awards, 'eyebrow') && <p class="eyebrow eyebrow--light" {...L.attrs(awards, 'eyebrow')}>{L.text(awards, 'eyebrow')}</p>}
             <h2 class="h-section" {...L.attrs(awards, 'heading')}>{L.text(awards, 'heading')}</h2>
             <p class="lede" {...L.attrs(awards, 'lede')}>{L.text(awards, 'lede')}</p>
             <a class="btn-brand" href={L.href(awards.ctaHref)}>

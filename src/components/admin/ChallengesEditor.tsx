@@ -115,6 +115,7 @@ export default function ChallengesEditor({ initial }: { initial: HomeChallenges 
         value={draft.chain.sourceAr}
         onChange={(v) => patchChain({ sourceAr: v })}
         name="chain.sourceAr"
+        optional
         error={errors['chain.sourceAr']}
         valueEn={draft.chain.sourceEn}
         onChangeEn={(v) => patchChain({ sourceEn: v })}

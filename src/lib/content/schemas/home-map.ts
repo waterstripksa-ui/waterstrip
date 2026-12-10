@@ -13,7 +13,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, itemId } from './fields.ts';
+import { arText, enText, itemId, optionalArText } from './fields.ts';
 
 export const CLUSTER_IDS = ['rabigh', 'kaec', 'thuwal', 'jeddah'] as const;
 export type ClusterId = (typeof CLUSTER_IDS)[number];
@@ -81,6 +81,7 @@ const hubV3 = hubV2.extend({
 });
 
 const v3 = v2.extend({
+  eyebrowAr: optionalArText(40),
   ctaLabelAr: arText(1, 40),
   ctaLabelEn: enText(40),
   clusters: z.object({

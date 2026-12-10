@@ -50,6 +50,7 @@ export default function PartnersEditor({
         value={draft.noteAr}
         onChange={(v) => update({ ...draft, noteAr: v })}
         name="noteAr"
+        optional
         error={errors.noteAr}
         valueEn={draft.noteEn}
         onChangeEn={(v) => update({ ...draft, noteEn: v })}

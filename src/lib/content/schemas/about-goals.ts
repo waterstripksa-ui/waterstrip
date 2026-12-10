@@ -11,7 +11,7 @@
 import { z } from 'zod';
 import { defineSingleton } from './types.ts';
 import { addEnFields } from './add-en-fields.ts';
-import { arText, enText, itemId } from './fields.ts';
+import { arText, enText, itemId, optionalArText } from './fields.ts';
 
 const goal = z.object({
   id: itemId,
@@ -33,6 +33,7 @@ const goalV2 = goal.extend({
 });
 
 const v2 = v1.extend({
+  eyebrowAr: optionalArText(40),
   eyebrowEn: enText(40),
   headingEn: enText(120),
   ledeEn: enText(400),

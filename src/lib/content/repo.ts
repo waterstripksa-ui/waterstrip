@@ -19,7 +19,7 @@ import {
   type SingletonKey,
 } from './schemas/index.ts';
 import type { MediaRef } from './schemas/fields.ts';
-import { arText, collectMediaIds, enText, mediaId, siteHref } from './schemas/fields.ts';
+import { arText, collectMediaIds, enText, mediaId, optionalArText, siteHref } from './schemas/fields.ts';
 import { readTime } from './autofill.ts';
 import {
   invalidateArticles,
@@ -52,8 +52,9 @@ export const eventInput = z.object({
     .string()
     .trim()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be a lowercase slug, e.g. ev-kaust'),
-  day: z.string().trim().min(1).max(8),
-  monthAr: z.string().trim().min(1).max(40),
+  /** Optional, with the month: an event with no date yet shows no date badge. */
+  day: enText(8).default(''),
+  monthAr: optionalArText(40).default(''),
   monthEn: enText(40).default(''),
   titleAr: z.string().trim().min(1).max(200),
   titleEn: enText(200).default(''),
@@ -206,7 +207,7 @@ export const workingGroupInput = z.object({
     .string()
     .trim()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be a lowercase slug, e.g. flood-platform'),
-  no: z.string().trim().min(1).max(8),
+  no: enText(8).default(''),
   challenge: z.enum(['supply', 'treat', 'reuse', 'smart']),
   nameAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
   nameEn: enText(200).default(''),
@@ -224,7 +225,7 @@ export const workingGroupInput = z.object({
   recs: z.array(workingGroupRec).max(12).default([]),
   noteAr: z.string().trim().max(600, 'الحد الأقصى 600 حرف.').default(''),
   noteEn: enText(600).default(''),
-  src: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(300, 'الحد الأقصى 300 حرف.'),
+  src: optionalArText(300).default(''),
   order: z.number().int().min(0).max(9999).default(0),
   published: z.boolean().default(true),
 });
@@ -274,7 +275,7 @@ export function replaceWorkingGroups(inputs: unknown[], updatedBy?: string | nul
 }
 
 const articleBlock = z.object({
-  headingAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(120, 'الحد الأقصى 120 حرفًا.'),
+  headingAr: optionalArText(120).default(''),
   headingEn: enText(120).default(''),
   bodyAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(2000, 'الحد الأقصى 2000 حرف.'),
   bodyEn: enText(2000).default(''),
@@ -286,9 +287,9 @@ export const articleInput = z.object({
     .string()
     .trim()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be a lowercase slug, e.g. esg-award'),
-  kindAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(40, 'الحد الأقصى 40 حرفًا.'),
+  kindAr: optionalArText(40).default(''),
   kindEn: enText(40).default(''),
-  dateAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(40, 'الحد الأقصى 40 حرفًا.'),
+  dateAr: optionalArText(40).default(''),
   dateEn: enText(40).default(''),
   imageId: mediaId.nullable().default(null),
   titleAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
@@ -375,11 +376,11 @@ export const memberInput = z.object({
   nameAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
   nameEn: enText(200).default(''),
   logoId: mediaId.nullable().default(null),
-  roleAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
+  roleAr: optionalArText(200).default(''),
   roleEn: enText(200).default(''),
-  sectorAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(200, 'الحد الأقصى 200 حرف.'),
+  sectorAr: optionalArText(200).default(''),
   sectorEn: enText(200).default(''),
-  sinceAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(40, 'الحد الأقصى 40 حرفًا.'),
+  sinceAr: optionalArText(40).default(''),
   sinceEn: enText(40).default(''),
   bioAr: z.string().trim().min(1, 'هذا الحقل مطلوب.').max(1200, 'الحد الأقصى 1200 حرف.'),
   bioEn: enText(1200).default(''),

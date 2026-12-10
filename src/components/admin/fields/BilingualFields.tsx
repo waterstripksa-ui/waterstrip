@@ -21,6 +21,8 @@ interface Props {
   error?: string;
   errorEn?: string;
   hint?: string;
+  /** No required marker on the Arabic field either: the page omits the text when both are empty. */
+  optional?: boolean;
 }
 
 const EN_HINT = 'اختياري. إن تُرك فارغًا تعرض النسخة الإنجليزية النص العربي.';

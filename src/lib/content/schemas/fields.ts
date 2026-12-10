@@ -22,6 +22,16 @@ export function arText(min: number, max: number) {
 }
 
 /**
+ * Optional Arabic copy: secondary text such as an eyebrow or a source note,
+ * which the page leaves out when empty (with its English sibling, if that is
+ * empty too). Loosening a field from `arText` to this needs no version bump:
+ * every payload the old rule accepted still passes.
+ */
+export function optionalArText(max: number) {
+  return z.string().trim().max(max, `الحد الأقصى ${max} حرفًا.`);
+}
+
+/**
  * Optional English copy, the `xEn` sibling of an `xAr` field. Empty means "not
  * translated yet": the English page falls back to the Arabic value
  * (src/lib/i18n/pick.ts). The limit matches the Arabic sibling's `max`.

@@ -45,8 +45,8 @@ const [quoteOpen, quoteClose] = locale === 'ar' || quoteFallback ? ['«', '»'] 
       <div class="split reveal">
         <figure><img alt="" {...resolveImage(founding.imageId, FOUNDING_STATEMENT_IMG)} /></figure>
         <div>
-          <p class="eyebrow" {...L.attrs(founding, 'eyebrow')}>{L.text(founding, 'eyebrow')}</p>
-          <h3 style="font-family:var(--f-head);font-size:27px;line-height:38px;font-weight:500;margin:16px 0 24px" {...L.attrs(founding, 'quote')}>{quoteOpen}{L.text(founding, 'quote')}{quoteClose}</h3><p class="eyebrow" style="margin:-8px 0 24px" {...L.attrs(founding, 'attribution')}>{L.text(founding, 'attribution')}</p>
+          {L.text(founding, 'eyebrow') && <p class="eyebrow" {...L.attrs(founding, 'eyebrow')}>{L.text(founding, 'eyebrow')}</p>}
+          <h3 style="font-family:var(--f-head);font-size:27px;line-height:38px;font-weight:500;margin:16px 0 24px" {...L.attrs(founding, 'quote')}>{quoteOpen}{L.text(founding, 'quote')}{quoteClose}</h3>{L.text(founding, 'attribution') && <p class="eyebrow" style="margin:-8px 0 24px" {...L.attrs(founding, 'attribution')}>{L.text(founding, 'attribution')}</p>}
           <a class="cta-circle" href={L.href(founding.ctaHref)}><span {...L.attrs(founding, 'ctaLabel')}>{L.text(founding, 'ctaLabel')}</span><span class="circ"><svg fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" width="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span></a>
         </div>
       </div>
@@ -57,7 +57,7 @@ const [quoteOpen, quoteClose] = locale === 'ar' || quoteFallback ? ['«', '»'] 
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-head__txt">
-          <p class="eyebrow" {...L.attrs(mission, 'eyebrow')}>{L.text(mission, 'eyebrow')}</p>
+          {L.text(mission, 'eyebrow') && <p class="eyebrow" {...L.attrs(mission, 'eyebrow')}>{L.text(mission, 'eyebrow')}</p>}
           <h2 class="h-section" {...L.attrs(mission, 'heading')}>{L.text(mission, 'heading')}</h2>
         </div>
       </div>
@@ -75,7 +75,7 @@ const [quoteOpen, quoteClose] = locale === 'ar' || quoteFallback ? ['«', '»'] 
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-head__txt">
-          <p class="eyebrow" {...L.attrs(goals, 'eyebrow')}>{L.text(goals, 'eyebrow')}</p>
+          {L.text(goals, 'eyebrow') && <p class="eyebrow" {...L.attrs(goals, 'eyebrow')}>{L.text(goals, 'eyebrow')}</p>}
           <h2 class="h-section" {...L.attrs(goals, 'heading')}>{L.text(goals, 'heading')}</h2>
           <p class="lede" {...L.attrs(goals, 'lede')}>{L.text(goals, 'lede')}</p>
         </div>

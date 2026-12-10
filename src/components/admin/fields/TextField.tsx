@@ -12,7 +12,7 @@ interface Props {
   name: string;
   error?: string;
   hint?: string;
-  /** No required marker. Only English (`xEn`) fields are optional. */
+  /** No required marker: English (`xEn`) fields, and the Arabic ones the schema lets be empty. */
   optional?: boolean;
   /** Set on English inputs, which also switch the control to LTR. */
   lang?: 'en';

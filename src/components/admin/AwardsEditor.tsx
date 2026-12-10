@@ -40,6 +40,7 @@ export default function AwardsEditor({ initial }: { initial: HomeAwards }) {
         value={draft.eyebrowAr}
         onChange={(v) => update({ ...draft, eyebrowAr: v })}
         name="eyebrowAr"
+        optional
         error={errors.eyebrowAr}
         valueEn={draft.eyebrowEn}
         onChangeEn={(v) => update({ ...draft, eyebrowEn: v })}
