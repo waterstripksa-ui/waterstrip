@@ -82,6 +82,30 @@ function parse<T>(schema: z.ZodType<T>, value: unknown, what: string): T {
   return result.data;
 }
 
+/**
+ * Validates a whole list for a `replace*` call. Every row is checked, not just up
+ * to the first bad one, and each issue's path starts with the row's index
+ * (`[2, 'nameAr']`), which is the key the dashboard's collection editors look an
+ * error up by (useCollectionEditor.ts) to mark the field that failed.
+ */
+function parseRows<T>(schema: z.ZodType<T>, inputs: unknown[], what: string): T[] {
+  const rows: T[] = [];
+  const issues: z.core.$ZodIssue[] = [];
+  inputs.forEach((input, i) => {
+    const result = schema.safeParse(input);
+    if (result.success) rows.push(result.data);
+    else issues.push(...result.error.issues.map((issue) => ({ ...issue, path: [i, ...issue.path] })));
+  });
+  if (issues.length) {
+    throw new ContentValidationError(
+      `${what} is not valid: ` +
+        issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; '),
+      issues,
+    );
+  }
+  return rows;
+}
+
 /** Writes one singleton surface at its current schema version. */
 export function setSingleton<K extends SingletonKey>(
   key: K,
@@ -175,7 +199,7 @@ export function deleteEvent(slug: string): boolean {
  * dashboard's bulk editor, same reasoning as `replaceWorkingGroups`.
  */
 export function replaceEvents(inputs: unknown[], updatedBy?: string | null): number {
-  const valid = inputs.map((input, i) => parse(eventInput, input, `event[${i}]`));
+  const valid = parseRows(eventInput, inputs, 'event list');
   db.transaction((tx) => {
     tx.delete(event).run();
     for (const row of valid) {
@@ -261,7 +285,7 @@ export function deleteWorkingGroup(slug: string): boolean {
  * dashboard flow.
  */
 export function replaceWorkingGroups(inputs: unknown[], updatedBy?: string | null): number {
-  const valid = inputs.map((input, i) => parse(workingGroupInput, input, `workingGroup[${i}]`));
+  const valid = parseRows(workingGroupInput, inputs, 'workingGroup list');
   db.transaction((tx) => {
     tx.delete(workingGroup).run();
     for (const row of valid) {
@@ -352,7 +376,7 @@ export function deleteArticle(slug: string): boolean {
  * dashboard's bulk editor, same reasoning as `replaceWorkingGroups`.
  */
 export function replaceArticles(inputs: unknown[], updatedBy?: string | null): number {
-  const valid = inputs.map((input, i) => parse(articleInput, input, `article[${i}]`));
+  const valid = parseRows(articleInput, inputs, 'article list');
   db.transaction((tx) => {
     tx.delete(article).run();
     for (const row of valid) {
@@ -417,7 +441,7 @@ export function deleteMember(slug: string): boolean {
  * dashboard's bulk editor, same reasoning as `replaceWorkingGroups`.
  */
 export function replaceMembers(inputs: unknown[], updatedBy?: string | null): number {
-  const valid = inputs.map((input, i) => parse(memberInput, input, `member[${i}]`));
+  const valid = parseRows(memberInput, inputs, 'member list');
   db.transaction((tx) => {
     tx.delete(member).run();
     for (const row of valid) {
